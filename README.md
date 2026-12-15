@@ -13,6 +13,7 @@ A note on the name: the classifier started as a Mamba experiment, but the versio
 
 | File | What it does |
 | --- | --- |
+| `evaluate.py` | Scores the saved classifier on the official GTSRB test set (accuracy, macro F1, weakest classes) |
 | `train.py` | Trains the classifier (15 epochs, batch 64, Adam, lr 0.001, mixed precision) and saves the best model by validation accuracy to `mamba_transformer_best.pth` |
 | `dataset_loader.py` | Loads GTSRB from `Train.csv` with an 80/20 train/validation split |
 | `real_time_classification(for laptop cam).py` | YOLOv5 plus the classifier on a webcam |
@@ -20,6 +21,19 @@ A note on the name: the classifier started as a Mamba experiment, but the versio
 | `traffic_sign_classifier.py` | PyQt6 desktop app: classifies images, reads the result aloud, and saves a CSV report |
 | `detections.csv` | Example log of detections from a real-time run |
 | `yolov5-master/` | Ultralytics YOLOv5, included for the detector |
+
+## Results
+
+On the official GTSRB test set (12,630 images, never used in training), the saved classifier `mamba_transformer_best.pth` scores:
+
+| Metric | Value |
+| :--- | :--- |
+| Accuracy | 92.08% |
+| Macro F1 | 0.875 |
+
+The weakest classes are 41 (end of no passing, 41.7%), 0 (speed limit 20, 48.3%) and 21 (double curve, 53.3%). These are among the rarest signs in the training data.
+
+To reproduce, run `python evaluate.py --data ./gtsrb_data`. torchvision downloads the test images the first time.
 
 ## Dataset
 
