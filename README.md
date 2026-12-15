@@ -31,7 +31,7 @@ On the official GTSRB test set (12,630 images, never used in training), the save
 | Accuracy | 92.08% |
 | Macro F1 | 0.875 |
 
-The weakest classes are 41 (end of no passing, 41.7%), 0 (speed limit 20, 48.3%) and 21 (double curve, 53.3%). These are among the rarest signs in the training data.
+The weakest classes are 41 (end of no passing, 41.7%), 0 (speed limit 20, 48.3%) and 21 (double curve, 53.3%). All three are among the 12 least common of the 43 classes in the training data; speed limit 20 is the least common.
 
 To reproduce, run `python evaluate.py --data ./gtsrb_data`. torchvision downloads the test images the first time.
 
